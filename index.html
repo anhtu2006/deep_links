@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Redirecting...</title>
+    <meta charset="utf-8">
+</head>
+<body>
+    <script>
+        // Danh sách các Intent bạn muốn mở
+        const intents = {
+            "fb": "fb://facewebmodal/f?href=https://facebook.com",
+            "yt": "vnd.youtube://",
+            "zalo": "zalo://",
+            "shopee": "shopeevn://"
+        };
+
+        // Lấy tham số từ URL (ví dụ: ?app=fb)
+        const urlParams = new URLSearchParams(window.location.search);
+        const appKey = urlParams.get('app');
+
+        if (intents[appKey]) {
+            // Thực hiện chuyển hướng ngay lập tức
+            window.location.href = intents[appKey];
+            
+            // Sau 2 giây nếu không mở được app thì quay về web thường (Fallback)
+            setTimeout(function() {
+                window.location.href = "https://google.com";
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
